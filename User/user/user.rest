@@ -1,0 +1,91 @@
+GET http://localhost:3000/users/status
+
+### Pega todos os Usuario
+
+GET http://localhost:3000/users
+
+
+### Cria um Usuario
+
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "name":             "Test",
+    "creditCardNumber": "000-000-01",
+    "email":            "Test@gmail.com",
+    "password":         "TTT",
+    "userType":         "ADMINISTRADOR"
+}
+
+### Pega o usuario pelo Id
+
+GET http://localhost:3000/users/da53f63d-b5c8-463b-b84c-2030455a918c
+
+### Pega todos os usuarios com a letra A
+
+GET http://localhost:3000/users/byname/A
+
+### Atualiza o Usuario
+
+PUT http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "id": "da53f63d-b5c8-463b-b84c-2030455a918c",
+    "name":             "Teste",
+    "creditCardNumber": "000-000-10",
+    "email":            "Test@gmail.com",
+    "password":         "TT"
+}
+
+### Atualiza a senha do Usuario
+
+PUT http://localhost:3000/users/password
+Content-Type: application/json
+
+{
+    "id": "6d5c986a-a7b6-470d-8c5d-3697961a351c",
+    "email":            "Caio@P.com",
+    "oldpassword": "12345",
+    "newpassword": "54321"
+}
+
+### Remove o Usuario
+
+DELETE http://localhost:3000/users/remove
+Content-Type: application/json
+
+{
+    "id": "13e7ea78-b9fa-4e1d-8ad1-2d9b925c4e07"
+}
+
+###
+GET http://localhost:3000/ccn
+
+###
+POST http://localhost:3000/ccn 
+Content-Type: application/json
+
+{
+    "name": "Visa"
+}
+
+###
+PUT http://localhost:3000/users/creditcard
+Content-Type: application/json
+
+{
+    "id": "9f795edb-2cb7-4f17-b9b4-265ccbc915ab",
+    "creditCardNumber" : "787910",
+    "creditCardNetworkId" : "da26dfd4-0d98-436a-b81e-5e04f7685229"
+}
+
+###
+POST http://localhost:3000/users/login
+Content-Type: application/json
+
+{
+  "email": "Caio_P@gmail.com",
+  "password": "11111"
+}

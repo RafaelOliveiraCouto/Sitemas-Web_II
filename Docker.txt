@@ -1,0 +1,5 @@
+.docker compose -f docker-compose-dev.yaml up    -> Instancia o Docker
+.docker compose -f docker-compose-dev.yaml down  -> Deleta a instancia do Docker
+.docker compose -f docker-compose-dev.yaml start -> Starta o docker
+.docker ps
+.docker exec -it 64b2acc4fc63 bash               -> Entra no terminal Linux do Docker

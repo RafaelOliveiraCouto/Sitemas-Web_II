@@ -1,0 +1,72 @@
+GET http://localhost:4000/sales/events
+
+###
+GET http://localhost:4000/sales/users
+
+###
+POST http://localhost:8080/sales/events
+Content-Type: application/json
+
+{
+    "description": "IA",
+    "eventsType": "PALESTRA", 
+    "date": "2025-09-08T11:00:00",
+    "startSales": "2025-08-01T22:00:00",
+    "endSales": "2025-08-29T23:59:59",
+    "price": 255.0
+}
+
+###
+PUT http://localhost:8080/sales/events
+Content-Type: application/json
+
+{
+    "id": "7f1efe92-23bf-4c78-ac65-480e04840d9b",
+    "description": "Curso de Spring Boot", 
+    "eventsType": "OUTROS",
+    "date": "2025-08-30T13:30:00",
+    "startSales": "2025-08-01T22:00:00",
+    "endSales": "2025-08-29T23:59:59",
+    "price": 350.0
+}
+
+###
+DELETE http://localhost:8080/sales/events/remove
+Content-Type: application/json
+
+{
+    "id": "3e23a645-65fb-4b19-8123-5cba6dc3138c"
+}
+
+##########-SALES-##########
+###
+GET http://localhost:4000/sales
+
+###
+POST http://localhost:4000/sales
+Content-Type: application/json
+
+{
+    "userId": "eeb29e1d-8c49-427c-90df-1f1bba5f5b1d",
+    "eventId": "7f1efe92-23bf-4c78-ac65-480e04840d9b"
+}
+
+###
+PUT http://localhost:4000/sales
+Content-Type: application/json
+
+{
+    "id": "9eff1a65-bf44-4464-a7a7-f0fef1613034",
+    "userId": "eeb29e1d-8c49-427c-90df-1f1bba5f5b1d",
+    "eventId": "7f1efe92-23bf-4c78-ac65-480e04840d9b",
+    "saleDate": "2024-08-30T13:30:00",
+    "salesStatus": "PAGO"
+}
+
+###
+DELETE http://localhost:4000/sales/remove
+Content-Type: application/json
+
+{
+    "id": "9eff1a65-bf44-4464-a7a7-f0fef1613034"
+}

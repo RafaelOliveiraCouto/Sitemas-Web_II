@@ -1,0 +1,52 @@
+Dependências:
+.Lombok			    ->
+.Spring Web		    -> Aplicação Web com API-RestFull
+.Spring Data JPA	-> Mapeamento do Objeto Relacional
+.PostgreSQL Driver	-> Conexão com BD
+
+Configurações do Servidor: "application.properties":
+.definir a URL, o usuario e a senha;
+.definir a porta do servidor;
+.Porta do servidor: 3000, Logo: http://localhost:3000/users/status
+
+Banco de Dados da Aplicação "docker-compose-dev.yaml":
+http://localhost:8123
+
+Obs: Para rodar o projeto faça:
+.docker compose -f docker-compose-dev.yaml start -> Para Starta o docker
+.Fazer um Run no "UserServiceApplication.java"
+
+=================================================================================================
+
+Ordem para a definição/criação dos elementos
+1. Definir a entidade do Dominio
+2. Refatorar as relações com a nova entidade de dominio
+3. Definir as regras de negocio - Usercase
+4. Definir a entidade da infraestrutura - JPA
+5. Refatorar/definir as relaçoes com a nova entidade JPA
+6. Definir o repositorio (interface) para a entidade JPA
+7. Definir, se necessario, os métodos no repositorio
+8. Definir o serviço 
+    - Estabelecer os DTO's de entrada e saida
+    - Definir os conversores: model -> entity || entity -> dto ...
+9. Definir o Controller/Endpoints - utiliza o serviço para enviar requisições (DTO's) e receber respostas (DTO's)
+10. Definir e escrever os testes unitarios/integração
+
+=================================================================================================
+
+Obs1: Nomeclaturas
+.Entidade       : UserModel.java
+.Repositorio    : IUserRepository.java
+
+=================================================================================================
+
+Obs2: Estruturas
+
+BD <-> UserModel(Entidade)                                                  } Infra
+        |-> IUserRepository manipula                                        }
+--------|----------------------------------------------------------------
+    Service(Vem por meio de Entidade e levaremos ate Users por meio do DTO) } Camada de Serviço
+--------|-----------------------------------------------------------------
+    Users
+
+=================================================================================================

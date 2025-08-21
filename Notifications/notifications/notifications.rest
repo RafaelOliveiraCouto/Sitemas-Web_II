@@ -1,0 +1,10 @@
+POST http://localhost:5000/notifications
+Content-Type: application/json
+
+{
+    "userId": "f082f2f7-1fa8-447b-ae7e-63fc75a5c1a9",
+    "service": "notifications-service",
+    "notificationType": 0,
+    "subject": "Teste de Gravação de Mensagem",
+    "content": "Primeira Mensagem Enviado ao Servidor de Notificações"
+}
